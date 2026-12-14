@@ -1,0 +1,55 @@
+:root {
+  color-scheme: light;
+  font: 16px/1.55 "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  color: #152638;
+  background: #f3f6f8;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1100px; margin: auto; padding: 3rem 1.25rem; }
+h1, h2, p, dl, dd { margin: 0; }
+h1 { font-size: clamp(1.9rem, 5vw, 3rem); letter-spacing: -.06em; }
+h2 { font-size: 1.17rem; }
+.page-header p { margin-top: .4rem; }
+.actions, .controls { display: flex; gap: .55rem; flex-wrap: wrap; align-items: center; }
+.actions { margin-top: 1.35rem; }
+.muted, .status { color: #4a5d71; font-size: .87rem; }
+.status { margin-top: 1.55rem; }
+.status[data-error] { color: #8b271a; }
+button, select, .upload {
+  border: 1px solid #aabac9;
+  border-radius: .4rem;
+  background: #fff;
+  color: #152638;
+  padding: .47rem .67rem;
+  font: inherit;
+  font-size: .85rem;
+}
+button, .upload { cursor: pointer; }
+.upload { background: #165d52; border-color: #165d52; color: #fff; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #338e7e; outline-offset: 2px; }
+#csv-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.actions:has(#csv-input:focus-visible) .upload { outline: 3px solid #338e7e; outline-offset: 2px; }
+details { margin-top: .65rem; padding: .55rem .8rem; border: 1px solid #d4a59d; border-radius: .4rem; background: #fff6f5; color: #8b271a; font-size: .85rem; }
+details ul { margin: .5rem 0; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .65rem; margin: .9rem 0 1rem; }
+.stats div, .comparison { background: #fff; border: 1px solid #d7e1e9; border-radius: .65rem; }
+.stats div { padding: .8rem 1rem; }
+.stats dt, .controls label { color: #4a5d71; font-size: .83rem; }
+.stats dd { font-size: 1.45rem; margin-top: .25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.comparison-header { display: flex; justify-content: space-between; padding: 1rem; gap: .8rem; flex-wrap: wrap; align-items: center; }
+.controls select { margin-left: .2rem; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: .88rem; }
+th, td { padding: .78rem 1rem; text-align: left; border-top: 1px solid #e1e8ee; }
+thead th { background: #f6f8fb; color: #4a5d71; font-size: .82rem; }
+td { font-variant-numeric: tabular-nums; }
+td.metric { min-width: 9.5rem; }
+td.metric > div { max-width: 12rem; margin-top: .3rem; background: #e7f1ee; border-radius: 2rem; }
+td.metric > div > span { display: block; height: .24rem; background: #27796a; border-radius: inherit; }
+
+@media (max-width: 520px) {
+  main { padding-top: 1.65rem; }
+  .actions, .controls { gap: .4rem; }
+}
